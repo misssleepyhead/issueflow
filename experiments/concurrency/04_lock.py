@@ -11,8 +11,10 @@ def run_device_test(device_id: str) -> dict[str, str]:
     global passed_count
 
     # Simulate device testing
+    time.sleep(0.1)
+
     with lock:
-        time.sleep(0.1)
+        # critical section
         local_count = passed_count
         time.sleep(0.01)
         local_count += 1
