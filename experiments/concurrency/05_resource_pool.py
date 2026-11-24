@@ -10,8 +10,8 @@ for i in instrument_ids:
 
 
 def run_device_test(device_id: str) -> dict[str, str]:
-    time.sleep(0.1)
-    instrument = resources.get()
+    time.sleep(0.1)  # Initialization
+    instrument = resources.get()  # Acquire resource
 
     try:
         print(f"{device_id} acquired {instrument}")
