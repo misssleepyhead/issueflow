@@ -43,6 +43,6 @@ if __name__ == "__main__":
         print(f"Pass result: {pass_result}")
         print(f"pass count:{passed_count}")
         print(f"the difference:{pass_result-passed_count}")
-        print(f"Duration: {elapsed_time}")
+        print(f"Duration: {elapsed_time:.4f}")
         assert pass_result == 100
         assert passed_count == 100
