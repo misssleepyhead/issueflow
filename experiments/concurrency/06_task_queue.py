@@ -19,12 +19,17 @@ def worker(worker_id: str):
             print(f"{worker_id} shutting down...")
             break
 
-        print(f"Worker id: {worker_id} is teading Device id: {task}")
+        print(f"Worker id: {worker_id} is testing Device id: {task}")
         result = run_device_test(task)
         result_queue.put(result)
 
 
 def run_tests(devices: list[str], worker_count: int) -> list[dict[str, str]]:
+    if worker_count <= 0:
+        raise ValueError("Worker count must be positive")
+
+    print(f"\nRunning tests with {worker_count} workers")
+
     threads = []
     for device in devices:
         task_queue.put(device)
@@ -63,7 +68,8 @@ def run_tests(devices: list[str], worker_count: int) -> list[dict[str, str]]:
     for result in results:
         assert result["status"] == "PASS"
 
-    assert result_queue.qsize() == 0
+    assert result_queue.empty()
+    assert task_queue.empty()
 
     return results
 
