@@ -34,11 +34,11 @@ if __name__ == "__main__":
     seq_elapsed_time = seq_end_time - seq_start_time
     print(f"sequential time: {seq_elapsed_time} seconds")
 
-    wk_elapsed_time = []
     for wc in worker_counts:
         wk_start_time = time.perf_counter()
         threaded_result = run_threaded(tasks, wc)
+        wk_end_time = time.perf_counter()
+        assert seq_result == threaded_result
         print(f"Workers:{wc}")
         print(f"Results match:{ seq_result == threaded_result}")
-        wk_end_time = time.perf_counter()
         print(f"Execution time: {wk_end_time - wk_start_time} seconds")
